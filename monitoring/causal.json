@@ -1,0 +1,44 @@
+{
+  "uid": "causal-ml",
+  "title": "Causal ML",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Оценки",
+      "datasource": {"type": "postgres", "uid": "postgres"},
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0},
+      "targets": [{"refId": "A", "format": "table", "rawSql": "SELECT COUNT(*)::float AS value FROM estimates"}]
+    },
+    {
+      "type": "stat",
+      "title": "Среднее время, мс",
+      "datasource": {"type": "postgres", "uid": "postgres"},
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0},
+      "targets": [{"refId": "A", "format": "table", "rawSql": "SELECT COALESCE(AVG(latency_ms), 0) AS value FROM estimates"}]
+    },
+    {
+      "type": "stat",
+      "title": "Доля подтверждённых",
+      "datasource": {"type": "postgres", "uid": "postgres"},
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+      "targets": [{"refId": "A", "format": "table", "rawSql": "SELECT COALESCE(AVG(CASE WHEN supported THEN 1 ELSE 0 END), 0) AS value FROM estimates WHERE error IS NULL"}]
+    },
+    {
+      "type": "stat",
+      "title": "Ошибки",
+      "datasource": {"type": "postgres", "uid": "postgres"},
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+      "targets": [{"refId": "A", "format": "table", "rawSql": "SELECT COUNT(*)::float AS value FROM estimates WHERE error IS NOT NULL"}]
+    },
+    {
+      "type": "timeseries",
+      "title": "Эффект, часы",
+      "datasource": {"type": "postgres", "uid": "postgres"},
+      "gridPos": {"h": 8, "w": 24, "x": 0, "y": 4},
+      "targets": [{"refId": "A", "format": "time_series", "rawSql": "SELECT created_at AS time, effect_hours AS value FROM estimates WHERE error IS NULL AND effect_hours IS NOT NULL ORDER BY created_at"}]
+    }
+  ]
+}

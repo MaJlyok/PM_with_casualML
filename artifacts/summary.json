@@ -1,0 +1,61 @@
+{
+  "n_incidents": 46616,
+  "n_events": 466737,
+  "factors": [
+    {
+      "activity": "Status Change",
+      "share": 0.6526,
+      "effect_hours": 8.27,
+      "ci_low": -2.11,
+      "ci_high": 18.65,
+      "placebo_effect_hours": 0.8,
+      "supported": false,
+      "model": "models/status_change.joblib",
+      "dowhy_estimand": "Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n"
+    },
+    {
+      "activity": "Operator Update",
+      "share": 0.4576,
+      "effect_hours": -3.46,
+      "ci_low": -12.56,
+      "ci_high": 5.65,
+      "placebo_effect_hours": 1.42,
+      "supported": false,
+      "model": "models/operator_update.joblib",
+      "dowhy_estimand": "Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n"
+    },
+    {
+      "activity": "Reassignment",
+      "share": 0.4002,
+      "effect_hours": -20.92,
+      "ci_low": -33.7,
+      "ci_high": -8.14,
+      "placebo_effect_hours": 3.36,
+      "supported": true,
+      "model": "models/reassignment.joblib",
+      "dowhy_estimand": "Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n"
+    },
+    {
+      "activity": "Update",
+      "share": 0.3153,
+      "effect_hours": 8.54,
+      "ci_low": 1.21,
+      "ci_high": 15.87,
+      "placebo_effect_hours": 3.27,
+      "supported": true,
+      "model": "models/update.joblib",
+      "dowhy_estimand": "Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n"
+    },
+    {
+      "activity": "Quality Indicator Fixed",
+      "share": 0.1514,
+      "effect_hours": -4.26,
+      "ci_low": -15.78,
+      "ci_high": 7.26,
+      "placebo_effect_hours": 7.9,
+      "supported": false,
+      "model": "models/quality_indicator_fixed.joblib",
+      "dowhy_estimand": "Estimand type: EstimandType.NONPARAMETRIC_ATE\n\n### Estimand : 1\nEstimand name: backdoor\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n\n### Estimand : 2\nEstimand name: iv\nNo such variable(s) found!\n\n### Estimand : 3\nEstimand name: frontdoor\nNo such variable(s) found!\n\n### Estimand : 4\nEstimand name: general_adjustment\nEstimand expression:\n     d                                                  \n────────────(E[duration_hours|group_code,n_steps,month])\nd[treatment]                                            \nEstimand assumption 1, Unconfoundedness: If U→{treatment} and U→duration_hours then P(duration_hours|treatment,group_code,n_steps,month,U) = P(duration_hours|treatment,group_code,n_steps,month)\n"
+    }
+  ]
+}

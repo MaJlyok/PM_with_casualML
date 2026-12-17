@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Оценка причины долгого инцидента</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0 auto;
+      max-width: 180mm;
+      color: #1b1914;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .lead { margin: 0 0 14px; color: #4e493f; }
+    h2 {
+      margin: 14px 0 6px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0c6b52;
+    }
+    ul { margin: 0; padding-left: 18px; }
+    li { margin: 3px 0; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .box { border: 1px solid #ddd4c4; border-radius: 8px; padding: 8px 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #eee6d8; }
+    th { color: #5e584e; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Оценка причины долгого инцидента</h1>
+  <p class="lead">Сервис проверяет гипотезу службы поддержки: на сколько часов выбранный этап удлиняет инцидент. Решение о смене процесса принимается по числу и интервалу, а не по словесной причине.</p>
+
+  <div class="grid">
+    <div class="box">
+      <h2>Задача</h2>
+      <ul>
+        <li>На входе этап, который подозревают в задержке.</li>
+        <li>На выходе эффект в часах, 95 % интервал и флаг «подтверждено».</li>
+        <li>Флаг ставится, только если интервал не включает ноль и эффект сильнее случайного фактора.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Данные</h2>
+      <ul>
+        <li>BPIC 2014, файл Detail Incident Activity.</li>
+        <li>466 737 событий, 46 616 инцидентов.</li>
+        <li>Витрина: длительность, месяц, число шагов, группа, был ли этап.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Стек</h2>
+  <p>Double ML (EconML LinearDML, деревья scikit-learn, проверка DoWhy). Обучение один раз. Дальше Docker Compose: PostgreSQL, RabbitMQ, Airflow для витрины, воркер инференса, Streamlit, Grafana.</p>
+
+  <h2>Замер на этом журнале</h2>
+  <p>Пять этапов обучились примерно за одну минуту. Одна проверка гипотезы — одно сообщение в очереди. Время ответа пишется в историю и на дашборд.</p>
+  <table>
+    <thead>
+      <tr><th>Этап</th><th>Эффект, ч</th><th>Интервал</th><th>Подтверждено</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Status Change</td><td>8.27</td><td>−2.11…18.65</td><td>нет</td></tr>
+      <tr><td>Operator Update</td><td>−3.46</td><td>−12.56…5.65</td><td>нет</td></tr>
+      <tr><td>Reassignment</td><td>−20.92</td><td>−33.70…−8.14</td><td>да</td></tr>
+      <tr><td>Update</td><td>8.54</td><td>1.21…15.87</td><td>да</td></tr>
+      <tr><td>Quality Indicator Fixed</td><td>−4.26</td><td>−15.78…7.26</td><td>нет</td></tr>
+    </tbody>
+  </table>
+  <p>Минус означает, что инциденты с этим этапом короче похожих.</p>
+</body>
+</html>

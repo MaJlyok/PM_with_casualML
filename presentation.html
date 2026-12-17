@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценка этапов на задержки</title>
+  <style>
+    :root {
+      --bg: #f3efe6;
+      --ink: #1b1914;
+      --muted: #5e584e;
+      --line: #ddd4c4;
+      --card: #fffdf8;
+      --accent: #0c6b52;
+      --accent-soft: #e4f3ed;
+      --shadow: 0 18px 40px rgba(40, 32, 18, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 100% -10%, #efe6d2 0%, transparent 55%),
+        var(--bg);
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+      line-height: 1.45;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 14px 6vw;
+      background: rgba(243, 239, 230, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--ink); background: rgba(255,255,255,0.7); }
+    nav .brand { margin-right: auto; color: var(--ink); font-weight: 650; letter-spacing: 0; text-transform: none; font-size: 14px; }
+    section { padding: 48px 6vw 72px; scroll-margin-top: 54px; }
+    .kicker { margin: 0 0 10px; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    h1, h2 { font-family: Georgia, "Palatino Linotype", Palatino, serif; font-weight: 500; letter-spacing: -0.03em; margin: 0; }
+    h1 { font-size: clamp(36px, 4.6vw, 60px); max-width: 18ch; line-height: 0.98; }
+    h2 { font-size: clamp(32px, 3.6vw, 48px); line-height: 1.05; }
+    .lead { max-width: 68ch; color: var(--muted); font-size: 18px; margin: 18px 0 0; }
+    .flow, .grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .step { background: var(--ink); color: #f7f3ea; border-radius: 999px; padding: 10px 16px; }
+    .grid { display: grid; gap: 16px; }
+    .two { grid-template-columns: 1fr 1fr; }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    article { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); }
+    article h3 { margin: 0 0 8px; font-size: 18px; }
+    article p, li { margin: 6px 0; }
+    ul { margin: 0; padding-left: 18px; }
+    li::marker { color: var(--accent); }
+    .note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: var(--accent-soft); color: #13493a; }
+    .mermaid { margin-top: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 650; }
+    @media (max-width: 980px) {
+      .two, .three { grid-template-columns: 1fr; }
+      section { padding: 32px 22px 56px; }
+      nav { padding: 12px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="#system">Оценка этапов</a>
+    <a href="#system">Система</a>
+    <a href="#data">Данные</a>
+    <a href="#services">Сервисы</a>
+    <a href="#roles">Роли</a>
+    <a href="#agent">Агент</a>
+    <a href="#next">Дальше</a>
+  </nav>
+
+  <section id="system">
+    <p class="kicker">Раздел 1</p>
+    <h1>Система оценки этапов в бизнес-процессе на наличие задержек</h1>
+    <p class="lead">Сервис проверяет гипотезу: выбранный этап связан с более долгой или более короткой обработкой случая. Ответ — часы, интервал с подтверждение.</p>
+    <div class="flow" aria-label="Поток">
+      <span class="step">Журнал инцидентов</span>
+      <span class="step">Обучение Double ML</span>
+      <span class="step">Витрина инцидентов</span>
+      <span class="step">Гипотеза в очередь</span>
+      <span class="step">Инференс гипотезы</span>
+      <span class="step">История и дашборд</span>
+    </div>
+    <p class="note">Модель Double ML учится один раз. Повторный запрос только применяет сохранённый файл и усредняет эффект по текущей витрине.</p>
+  </section>
+
+  <section id="data">
+    <p class="kicker">Раздел 2</p>
+    <h2>Входящие данные</h2>
+    <p class="lead">Журнал шагов инцидентов BPIC 2014, файл Detail Incident Activity. 466 737 событий, 46 616 инцидентов.</p>
+    <div class="grid two">
+      <article>
+        <h3>Строка журнала</h3>
+        <ul>
+          <li><strong>Incident ID</strong> — один инцидент.</li>
+          <li><strong>DateStamp</strong> — время шага.</li>
+          <li><strong>IncidentActivity_Type</strong> — этап: Reassignment, Update и другие.</li>
+          <li><strong>Assignment Group</strong> — группа исполнителей.</li>
+          <li><strong>IncidentActivity_Number</strong> — порядок, если время совпало.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Строка витрины</h3>
+        <p>Все шаги одного инцидента сжимаются в одну строку.</p>
+        <ul>
+          <li>Длительность в часах: последний шаг минус первый.</li>
+          <li>Месяц первого шага и число шагов.</li>
+          <li>Группа на последнем шаге.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="services">
+    <p class="kicker">Раздел 3</p>
+    <h2>Сервисы</h2>
+    <div class="grid three">
+      <article><h3>PostgreSQL</h3><p>Витрина, карточки моделей и история оценок.</p></article>
+      <article><h3>RabbitMQ</h3><p>Очередь гипотез: название этапа.</p></article>
+      <article><h3>Airflow</h3><p>Раз в сутки собирает витрину из CSV.</p></article>
+      <article><h3>Воркер</h3><p>Инференс сохранённой модели Double ML.</p></article>
+      <article><h3>Streamlit</h3><p>Выбор этапа и история проверок.</p></article>
+      <article><h3>Grafana</h3><p>Число оценок, время ответа, доля подтверждённых.</p></article>
+    </div>
+    <h3 style="margin: 28px 0 0; font-size: 20px;">Как устроено</h3>
+    <pre class="mermaid">
+flowchart LR
+  csv[Detail_Incident_Activity.csv]
+  train[Обучение один раз]
+  airflow[Airflow витрина]
+  pg[(PostgreSQL)]
+  ui[Streamlit]
+  mq[RabbitMQ]
+  worker[Воркер]
+  graf[Grafana]
+  csv --> train
+  csv --> airflow --> pg
+  train --> worker
+  ui --> mq --> worker
+  worker --> pg
+  pg --> ui
+  pg --> graf
+    </pre>
+  </section>
+
+  <section id="roles">
+    <p class="kicker">Раздел 4</p>
+    <h2>Что делает каждый сервис</h2>
+    <table>
+      <thead>
+        <tr><th>Сервис</th><th>Работа</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Обучение</td><td>Один запуск. До пяти частых этапов, для каждого свой файл модели. Рядом проверка случайным фактором.</td></tr>
+        <tr><td>Airflow</td><td>Читает CSV и пишет таблицу инцидентов. Если модели уже есть, копирует их карточки в базу.</td></tr>
+        <tr><td>Streamlit</td><td>Показывает пять этапов и отправляет выбранный в очередь.</td></tr>
+        <tr><td>RabbitMQ</td><td>Держит сообщение, пока воркер его не заберёт.</td></tr>
+        <tr><td>Воркер</td><td>Открывает файл этапа, считает эффект в часах и интервал, пишет строку в историю.</td></tr>
+        <tr><td>PostgreSQL</td><td>Хранит витрину, карточки и каждую проверку.</td></tr>
+        <tr><td>Grafana</td><td>Показывает, сколько проверок было, как быстро они считались и какая доля подтверждена.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">На этом журнале подтвердились Reassignment, около −21 ч, и Update, около +9 ч. Остальные три этапа интервал не удержал.</p>
+  </section>
+
+  <section id="agent">
+    <p class="kicker">Раздел 5</p>
+    <h2>Связка с агентом неэффективностей</h2>
+    <p class="lead">Агент ищет, где процесс отклоняется. Этот сервис проверяет, связан ли названный этап с длительностью.</p>
+    <div class="grid two">
+      <article>
+        <h3>Агент</h3>
+        <ul>
+          <li>Читает журнал детекторами и формулирует гипотезу.</li>
+          <li>Сам часы не считает.</li>
+          <li>В очередь отправляет название этапа, например Reassignment.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Сервис оценки</h3>
+        <ul>
+          <li>Возвращает эффект, интервал и флаг «подтверждено».</li>
+          <li>Агент может произнести только эти числа и обязан назвать их оценкой.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="next">
+    <p class="kicker">Раздел 6</p>
+    <h2>Заключение: два контура, одна цепочка</h2>
+    <p class="lead">Агент находит, где процесс отклоняется. Контур оценки проверяет, связан ли названный этап с длительностью. Аналитик получает один ответ: этап, часы, интервал и отметку, подтверждена оценка или нет.</p>
+    <div class="grid two">
+      <article>
+        <h3>Агент неэффективностей</h3>
+        <ul>
+          <li>Берёт этап из уже найденного отклонения и формулирует гипотезу.</li>
+          <li>Сам часы не считает, а отправляет название этапа в очередь.</li>
+          <li>Пересказывает аналитику только вернувшиеся числа. Если интервал включает ноль, говорит, что гипотеза не подтверждена.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Контур оценки</h3>
+        <ul>
+          <li>Эффект считает Double ML. Агент это число не придумывает.</li>
+          <li>Возвращает часы, интервал и флаг проверки случайным фактором.</li>
+          <li>Новый журнал проходит ту же витрину и ту же проверку, без ручной подгонки.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">Вместе контуры закрывают вопрос от находки до оценки. Решение, менять ли процесс, остаётся за <span style="border: 2px solid red; padding: 0 4px;">человеком</span>: в журнале нет тяжести поломки, поэтому даже подтверждённые часы остаются оценкой, а не доказанной причиной.</p>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: "neutral" });
+  </script>
+</body>
+</html>

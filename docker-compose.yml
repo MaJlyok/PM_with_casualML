@@ -1,0 +1,131 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: causal
+      POSTGRES_PASSWORD: causal
+      POSTGRES_DB: causal
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U causal -d causal"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: causal
+      RABBITMQ_DEFAULT_PASS: causal
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+
+  airflow:
+    build:
+      context: .
+      target: airflow
+    command: standalone
+    environment: &airflow_env
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
+      AIRFLOW_HOME: /opt/airflow
+      _AIRFLOW_WWW_USER_USERNAME: admin
+      _AIRFLOW_WWW_USER_PASSWORD: admin
+      PYTHONPATH: /opt/casual_ml
+      POSTGRES_DSN: postgresql+psycopg2://causal:causal@postgres:5432/causal
+    ports:
+      - "8080:8080"
+    volumes: &project
+      - ./causal:/opt/casual_ml/causal
+      - ./data:/opt/casual_ml/data:ro
+      - ./artifacts:/opt/casual_ml/artifacts
+      - ./etl/dags:/opt/airflow/dags
+      - ./etl/trigger.sh:/opt/casual_ml/etl/trigger.sh:ro
+      - airflow_home:/opt/airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-trigger:
+    build:
+      context: .
+      target: airflow
+    command: ["bash", "/opt/casual_ml/etl/trigger.sh"]
+    environment: *airflow_env
+    volumes: *project
+    restart: on-failure
+    depends_on:
+      airflow:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      target: app
+    command: ["python", "-m", "worker.main"]
+    environment: &app_env
+      PYTHONPATH: /opt/casual_ml
+      POSTGRES_DSN: postgresql+psycopg2://causal:causal@postgres:5432/causal
+      RABBIT_URL: amqp://causal:causal@rabbitmq:5672/
+      ARTIFACTS_DIR: /opt/casual_ml/artifacts
+    volumes:
+      - ./causal:/opt/casual_ml/causal
+      - ./worker:/opt/casual_ml/worker
+      - ./data:/opt/casual_ml/data:ro
+      - ./artifacts:/opt/casual_ml/artifacts
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  ui:
+    build:
+      context: .
+      target: app
+    command: ["streamlit", "run", "ui/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment: *app_env
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./causal:/opt/casual_ml/causal
+      - ./ui:/opt/casual_ml/ui
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/datasource.yml:/etc/grafana/provisioning/datasources/postgres.yml:ro
+      - ./monitoring/dashboard.yml:/etc/grafana/provisioning/dashboards/causal.yml:ro
+      - ./monitoring/causal.json:/var/lib/grafana/dashboards/causal.json:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pg_data:
+  airflow_home:
